@@ -35,8 +35,12 @@ The server also exposes two resources: the ten most recent articles and stories.
 ## Other clients
 
 The server is a standard remote MCP endpoint at `https://nordicfinancialnews.com/mcp` with OAuth
-discovery. The same connection works in Cursor, Codex, and VS Code — point their MCP connector at
-that URL and complete the browser sign-in.
+discovery. The same connection works in other MCP clients — point them at that URL and complete the
+browser sign-in.
+
+In **Claude Desktop**, open **Customize → Connectors**, choose **Add custom connector**, enter the
+URL with a name, click **Add**, then authorize. **Cursor, Codex, and VS Code** follow the same
+pattern through their own MCP connector settings.
 
 ## Repository layout
 
