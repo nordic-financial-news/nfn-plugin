@@ -1,0 +1,9 @@
+{
+  "name": "nordic-financial-news",
+  "version": "1.0.0",
+  "description": "Translated Nordic business news, stories, and company data over MCP. Connects via OAuth — no API key to paste.",
+  "author": { "name": "Nordic Financial News", "email": "hello@nordicfinancialnews.com" },
+  "homepage": "https://nordicfinancialnews.com",
+  "repository": "https://github.com/nordic-financial-news/nfn-plugin",
+  "license": "MIT"
+}

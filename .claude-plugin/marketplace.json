@@ -1,0 +1,12 @@
+{
+  "name": "nordic-financial-news",
+  "description": "The official marketplace for the Nordic Financial News MCP plugin.",
+  "owner": { "name": "Nordic Financial News", "email": "hello@nordicfinancialnews.com" },
+  "plugins": [
+    {
+      "name": "nordic-financial-news",
+      "source": "./",
+      "description": "Translated Nordic business news, stories, and company data over MCP (OAuth)."
+    }
+  ]
+}
