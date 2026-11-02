@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "nordic-financial-news",
+  "version": "1.1.0",
+  "description": "English-translated Nordic business news, exchange filings, company data and the Financial Calendar over MCP, with a skill that guides the model through the tools.",
+  "author": {
+    "name": "Nordic Financial News",
+    "email": "hello@nordicfinancialnews.com",
+    "url": "https://nordicfinancialnews.com"
+  },
+  "homepage": "https://nordicfinancialnews.com",
+  "repository": "https://github.com/nordic-financial-news/nfn-plugin",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "news",
+    "nordic",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Nordic Financial News",
+        "shortDescription": "Nordic business news",
+        "longDescription": "Nordic Financial News covers business news from Sweden, Denmark, Norway, Finland, and Iceland, in English. It works from local-language reporting, exchange filings, and company releases. Related coverage is grouped into events: one record per development, such as an earnings report or an acquisition, with the original sources attached. Your assistant reads that record instead of reconciling overlapping articles. Filter events by type, significance, company, market, or stock index. The Financial Calendar lists upcoming earnings reports, AGMs, ex-dividend dates, and capital markets days. Filings and company releases are marked as primary disclosures, so answers can cite the original. All tools are read-only. Information only, not financial advice.",
+        "developerName": "LBLD AB",
+        "category": "Finance",
+        "capabilities": [],
+        "websiteURL": "https://nordicfinancialnews.com",
+        "supportURL": "https://nordicfinancialnews.com/contact",
+        "privacyPolicyURL": "https://nordicfinancialnews.com/privacy",
+        "termsOfServiceURL": "https://nordicfinancialnews.com/terms",
+        "defaultPrompt": [
+          "Which Swedish listed companies announced acquisitions in the last 30 days?",
+          "What are analysts saying about Norwegian salmon farmers' costs and regulation?",
+          "What has happened with Volvo Cars this month?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/nordic-financial-news/SKILL.md",
+      "publication": {
+        "release_notes": "Initial public release. Read-only access to Nordic business news in English: events, articles, stories, company data, watchlists, market reference data, and the Financial Calendar. Includes a skill that guides the model through the tools."
+      }
+    }
+  }
+}

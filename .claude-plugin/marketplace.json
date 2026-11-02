@@ -6,7 +6,7 @@
     {
       "name": "nordic-financial-news",
       "source": "./",
-      "description": "Translated Nordic business news, stories, and company data over MCP (OAuth)."
+      "description": "Translated Nordic business news, events and company data over MCP, with OAuth sign-in."
     }
   ]
 }
