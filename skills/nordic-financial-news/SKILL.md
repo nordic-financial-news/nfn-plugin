@@ -1,11 +1,11 @@
 ---
 name: nordic-financial-news
-description: Answer questions about Nordic companies and markets with the Nordic Financial News (NFN) MCP tools: English-translated business news, exchange filings, press releases and corporate calendars from Sweden, Norway, Denmark, Finland and Iceland. Use this whenever the user asks what happened at a Nordic company (earnings, acquisitions, CEO changes, dividends, insider trades, rights issues, bond defaults, layoffs), wants deals or results across a Nordic market, sector or index (OMXS30, OBX, OMXC25, OMXH25), asks for upcoming earnings dates, AGMs or ex-dividend dates, mentions a Nordic ticker (VOLV-B, EQNR, NOVO-B, NDA-SE), asks about their NFN watchlists, or wants the Nordic press view of a global company. Use these tools for Nordic business news even when the user doesn't name NFN: much of this coverage is published only in Nordic languages.
+description: Answer questions about Nordic companies and markets with the Nordic Financial News (NFN) MCP tools: English-translated business news, exchange filings, press releases and the Financial Calendar from Sweden, Norway, Denmark, Finland and Iceland. Use this whenever the user asks what happened at a Nordic company (earnings, acquisitions, CEO changes, dividends, insider trades, rights issues, bond defaults, layoffs), wants deals or results across a Nordic market, sector or index (OMXS30, OBX, OMXC25, OMXH25), asks for upcoming earnings dates, AGMs or ex-dividend dates, mentions a Nordic ticker (VOLV-B, EQNR, NOVO-B, NDA-SE), asks about their NFN watchlists, or wants the Nordic press view of a global company. Use these tools for Nordic business news even when the user doesn't name NFN: much of this coverage is published only in Nordic languages.
 ---
 
 # Nordic Financial News
 
-NFN turns Nordic-language business news and exchange disclosures into English records. Its core unit is the **event**: one real-world happening (an acquisition, an earnings report, a CEO appointment) with every article that reported it attached. Answer from events first; drop to articles only when the user wants coverage, quotes or a specific piece.
+NFN turns Nordic-language business news and exchange disclosures into English records. Its core unit is the **event**: one real-world development (an acquisition, an earnings report, a CEO appointment) with every article that reported it attached. Answer from events first; drop to articles only when the user wants coverage, quotes or a specific piece.
 
 All tools are read-only. NFN cannot trade, change watchlists or give investment advice.
 
@@ -19,7 +19,7 @@ All tools are read-only. NFN cannot trade, change watchlists or give investment 
 | One event in depth: sources, primary filing, commentary | `get_event` with `depth: "full"` |
 | A thematic question no filter expresses ("defense contract wins") | `search_events` with `mode: "semantic"` and `q` |
 | A company's profile, registry data, listings | `get_company` |
-| Specific articles or multi-source story write-ups | `search_articles`, `search_stories` |
+| Specific articles, or stories (longer narratives generated for some events) | `search_articles`, `search_stories` |
 | The user's own lists | `list_watchlists`, then pass `watchlist` to any search |
 
 `search_events` and `get_company_news` rows already carry the summary, a source to cite and the event's NFN page. Don't call `get_event` once per row to answer a list question. It multiplies calls without adding what the user asked for.
@@ -51,7 +51,7 @@ Commentary is excluded by default. Pass `significance: "notable,routine,commenta
 
 "What has X announced" asks for the company's own disclosures. The window also holds analyst rating changes and press reports about the company; keep those apart from what the company itself said, and `source.is_primary_disclosure` tells you which is which.
 
-### 3. Upcoming corporate calendar
+### 3. Upcoming dates: the Financial Calendar
 
 "Which Nordic companies report earnings in the next two weeks?"
 
@@ -69,7 +69,7 @@ search_calendar_events(event_type: "earnings_report", scheduled_after: "<today>"
 "Show the sources and any commentary on Equinor's latest notable event."
 
 1. `search_events(ticker: "EQNR", significance: "notable", limit: 1)`
-2. `get_event(id: <id>, depth: "full")` returns the primary disclosure, member articles, the story, and commentary reacting to it. Link each `article_url`.
+2. `get_event(id: <id>, depth: "full")` returns the event's `url`, the primary disclosure, member articles, the story, and commentary reacting to it. Cite the event's `url` and the primary disclosure's `article_url`, and link each member `article_url` when the user asks for the sources.
 
 ### 5. The user's watchlists
 
@@ -100,9 +100,9 @@ One question often spans sibling types, so pass them together:
 
 Codes are ISO2 (`SE`, `NO`, `DK`, `FI`, `IS`). Exchanges are MIC codes (`XSTO`, `XCSE`, `XOSL`, `XHEL`, `XICE`; First North is `FNSE`, `FNDK`, `FNFI`, `FNIS`). Tickers are short form (`VOLV-B`), though `VOLV-B.ST` and former tickers resolve too.
 
-## Reading results honestly
+## Reporting results
 
-- **Cite** each claim with the row's `source.article_url` or `article_url`; readers often need the original filing. Rows also carry `url`, the event's NFN page, which needs an NFN sign-in.
+- **Cite** each event with its `url`, the event's NFN page, which shows the event and the sources the reader's plan includes; signed-out readers see a preview. When `source.is_primary_disclosure` is true, also link `source.article_url`: the original filing opens without an NFN account, so the citation survives being shared. Cite an article's own `article_url` when a claim comes from that article, such as a quote, a reporter's detail or a `search_articles` result.
 - **Completeness**: a filtered list is complete only when `has_more` is false. Ranked `q` results and `mode: "semantic"` return one page and are never exhaustive, so say "notable examples", not "all".
 - **`plan_limited: true`** means the user's plan capped the results. Say so; don't present an empty or short list as "no news".
 - **Global companies**: NFN tracks some non-Nordic companies because the Nordic press covers them, typically as a rival, customer, partner or acquirer of a Nordic company. For them, NFN answers "what are Nordic outlets reporting" and "how is it involved with Nordic companies". Present the results that way, and say NFN isn't a source for the company's news in general. When `search_companies` finds no match and no Nordic angle exists, say it's outside coverage rather than stretching weak matches.

@@ -1,16 +1,16 @@
 # Nordic Financial News plugin
 
-Gives Claude Code, Codex and other AI agents English access to Nordic business news and exchange
-filings, so you can ask what happened at a Nordic company and get an answer that cites its
-sources. The coverage comes from Swedish, Danish, Norwegian, Finnish and Icelandic reporting that
-rarely surfaces in English web search.
+An MCP (Model Context Protocol) server and skill that give Claude Code, Codex and other AI agents
+English access to Nordic business news and exchange filings, so you can ask what happened at a
+Nordic company and get an answer that cites its sources. The coverage comes from Swedish, Danish,
+Norwegian, Finnish and Icelandic reporting, much of it published only in Nordic languages.
 
-- **Five languages.** Local-language news, filings and press releases from Sweden, Denmark,
-  Norway, Finland and Iceland, served in English.
+- **Five languages.** Swedish, Danish, Norwegian, Finnish and Icelandic news, filings and press
+  releases, served in English.
 - **One record per development.** An earnings report or an acquisition is one event, with every
   article that reported it attached, instead of a stack of overlapping headlines.
 - **Primary sources.** Exchange filings and company releases are marked as primary disclosures,
-  so answers can cite the original rather than a rewrite.
+  so answers can cite the original rather than a rewrite, alongside the event's NFN page.
 - **Financial Calendar.** Scheduled earnings reports, AGMs, ex-dividend dates and capital markets
   days.
 - **Read-only, no API key.** You sign in once over OAuth. The tools cannot trade or change your
@@ -86,10 +86,10 @@ add that URL in its MCP connector settings and complete the browser sign-in. For
 - `get_company_news`: one company's recent events, grouped by type.
 - `get_event`: one event in full, with its primary disclosure, coverage, story and commentary.
 - `search_articles`: keyword search across the source articles, in English.
-- `search_stories`: search stories, the longer narratives generated for some events.
-- `search_companies`: find companies by name, ticker, market or sector.
+- `search_stories`: stories, the longer narratives generated for some events.
+- `search_companies`: companies by name, ticker, market or sector.
 - `search_calendar_events`: the Financial Calendar of scheduled earnings reports, dividends, AGMs and more.
-- `get_article`, `get_story`, `get_company`, `get_calendar_event`: fetch one record by id, or a company by ticker.
+- `get_article`, `get_story`, `get_company`, `get_calendar_event`: one record by id, or a company by ticker.
 - `list_event_types`, `list_categories`, `list_countries`, `list_exchanges`, `list_stock_indices`,
   `list_sources`: reference data.
 - `list_watchlists`, `list_watchlist`: your watchlists and the companies on them.
