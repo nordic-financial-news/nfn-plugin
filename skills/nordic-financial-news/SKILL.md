@@ -60,7 +60,9 @@ search_calendar_events(event_type: "earnings_report", scheduled_after: "<today>"
 ```
 
 - Report each date from `local_time` (the issuer's timezone), not UTC.
-- For dividends, the event date is the ex-date when known. All dividend dates are in `dividend`.
+- A dividend's event date is its ex-date, else its record date, else its payment date. For "what pays in January?", add `dividend_by: "payment"` with both `scheduled_after` and `scheduled_before` as bare dates; use `"ex"` for ex-dividend dates. Rows stay in event-date order, so read every page before sorting. Dividends without that date are left out.
+- Amounts are in `dividend.amounts`, per share class. Say so when a dividend is `proposed`, or when `amount_basis` is `maximum` or `preliminary`. `calculated_ex_date` is NFN's calculation, not a date the company stated.
+- For dividends still to be voted on, search `event_type: "dividend,agm"` without `dividend_by`. An AGM's `proposed_dividend` can repeat a dividend event, so never add the two.
 - Narrow with `market`, `index` (`"OMXS30"`), `ticker` or `watchlist`.
 - Once its date has passed, an entry's `coverage_event` names the news event that reported it. "How did the Q3 report go" is then a `get_event` on that id, not a fresh search.
 
