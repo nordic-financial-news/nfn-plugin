@@ -1,6 +1,6 @@
 {
   "name": "nordic-financial-news",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Translated Nordic business news, events, company data and the Financial Calendar over MCP, with a skill that guides the model through the tools. Connects over OAuth, with no API key to paste.",
   "author": {
     "name": "Nordic Financial News",
